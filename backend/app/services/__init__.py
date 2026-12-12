@@ -22,6 +22,7 @@ from app.services.notice import NoticeService
 from app.services.handover import HandoverService
 from app.services.fieldmap import FieldmapService
 from app.services.threshold import ThresholdService
+from app.services.verification import VerificationService
 
 SERVICES: dict[str, BaseModuleService] = {
     "dataset": DatasetService(),
@@ -44,6 +45,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "handover": HandoverService(),
     "fieldmap": FieldmapService(),
     "threshold": ThresholdService(),
+    "verification": VerificationService(),
 }
 
 

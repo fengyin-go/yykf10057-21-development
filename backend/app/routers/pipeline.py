@@ -224,6 +224,23 @@ def pipeline_overview() -> ActionResult:
     return ActionResult(ok=True, message="管道全貌", entry=overview)
 
 
+@router.post("/receipt-report")
+def receipt_report(receipt_id: int = Query(..., ge=1, description="未验行办件回执ID")) -> ActionResult:
+    """按未验行办件回执生成校验报告：报告关联回执中实际收到的证据，
+    无法调阅原件的缺项采样不计入通过/入账。"""
+    result = service_for("report").generate_receipt_report(receipt_id)
+    if not result.get("ok"):
+        return ActionResult(ok=False, message=result.get("message", "报告生成失败"))
+    return ActionResult(
+        ok=True,
+        message=(
+            f"回执报告已生成: 已入账{result.get('passed', 0)}行，"
+            f"缺项{result.get('missing', 0)}行"
+        ),
+        entry=result,
+    )
+
+
 @router.post("/quarantine-review")
 def quarantine_review(
     task_id: int = Query(..., ge=1, description="隔离任务ID"),
